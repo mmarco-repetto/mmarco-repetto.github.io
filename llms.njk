@@ -1,0 +1,32 @@
+---
+permalink: /llms.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# {{ site.title | safe }} ({{ site.brand | safe }})
+
+> {{ site.description | safe }}
+
+Marco Repetto (Bolzano, 1956) è educatore sociale e professionale (Laurea in Scienze della Formazione), coach e Professional Counselor a orientamento psicocorporeo e relazionale (certificato Assocounseling reg. n. {{ site.author.assocounseling | safe }}, ai sensi della L. 4/2013). Collabora con lo Sportello d'Ascolto dell'{{ site.author.amaName | safe }}. Contatto: {{ site.author.email | safe }}.
+
+## Pagine principali
+
+- [Home]({{ site.url }}/): Panoramica del blog, articoli in evidenza e percorsi tematici.
+- [Chi sono]({{ site.url }}/chi-sono/): Biografia, approccio psicocorporeo-relazionale, qualifiche e contatti a Bolzano.
+- [Cosa faccio ora]({{ site.url }}/now/): Progetti e attività attuali.
+- [Contatti]({{ site.url }}/social/): Riferimenti email, Sportello d'Ascolto A.M.A. Bolzano, profili e feed RSS.
+- [Privacy e note legali]({{ site.url }}/privacy/): Informativa privacy zero-cookie e riferimenti L. 4/2013.
+- [Corpus completo per LLM]({{ site.url }}/llms-full.txt): Testo integrale di tutti gli articoli del blog.
+
+{% if site.socials and site.socials.length %}
+## Profili e riferimenti
+
+{% for item in site.socials %}- [{{ item.label | safe }}]({{ item.url }}): {{ (item.handle or item.url) | safe }}
+{% endfor %}
+{% endif %}
+{% for cat in collections.categories %}
+## {{ cat.name | safe }}
+
+{% for post in cat.posts %}- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}): {{ post.data.description | safe }}
+{% endfor %}
+{% endfor %}

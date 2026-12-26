@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.w3.org/2005/Sitemaps/schema/0.9">
+  {%- for item in collections.all %}
+  {%- if item.url and not item.data.eleventyExcludeFromCollections %}
+  <url>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    <lastmod>{{ item.date | dateYmd }}</lastmod>
+  </url>
+  {%- endif %}
+  {%- endfor %}
+</urlset>

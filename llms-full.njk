@@ -1,0 +1,29 @@
+---
+permalink: /llms-full.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# {{ site.title | safe }} — Corpus Completo ({{ site.brand | safe }})
+
+> {{ site.description | safe }}
+
+Autore: {{ site.author.name | safe }} — {{ site.author.role | safe }}, {{ site.author.location | safe }}
+Sito web: {{ site.url }}
+Contatto: {{ site.author.email }}
+Qualifica: Professional Counselor ai sensi della L. 14/01/2013 n. 4 (Assocounseling reg. n. {{ site.author.assocounseling | safe }})
+
+================================================================================
+
+{% for post in collections.postsNewest %}
+## {{ post.data.title | safe }}
+
+URL: {{ site.url }}{{ post.url }}
+Data: {{ post.date | dateYmd }}
+Percorso tematico: {{ post.data.category | safe }}
+Sintesi: {{ post.data.description | safe }}
+
+{{ post.templateContent | stripHtml | safe }}
+
+--------------------------------------------------------------------------------
+
+{% endfor %}
