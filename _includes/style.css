@@ -5,13 +5,14 @@
   --border: #e4ddd1;
   --border-strong: #cfc6b6;
   --ink: #22201d;
-  --ink-muted: #5d5850;
-  --ink-faint: #857e73;
+  --ink-muted: #555049;
+  --ink-faint: #635d54;
   --accent: #8e462e;
   --accent-hover: #6e331f;
+  --btn-ink: #ffffff;
   --accent-soft: #f3e6df;
   --sage-bg: #e7ede7;
-  --sage-ink: #344e3c;
+  --sage-ink: #2f4736;
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, "Bitstream Charter", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -28,13 +29,14 @@
     --border: #2f2c27;
     --border-strong: #433e37;
     --ink: #eae5dc;
-    --ink-muted: #b0a99e;
-    --ink-faint: #847d73;
-    --accent: #dc8e71;
-    --accent-hover: #eba68c;
+    --ink-muted: #b8b1a6;
+    --ink-faint: #a69f94;
+    --accent: #e09579;
+    --accent-hover: #eca990;
+    --btn-ink: #171614;
     --accent-soft: #2c201b;
     --sage-bg: #222c24;
-    --sage-ink: #a7c4ae;
+    --sage-ink: #b1ccb7;
   }
 }
 
@@ -92,7 +94,7 @@ a:hover {
   left: -9999px;
   top: 0.5rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--btn-ink);
   padding: 0.5rem 0.9rem;
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -258,7 +260,7 @@ main {
   align-items: center;
   gap: 0.35rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--btn-ink);
   text-decoration: none;
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
@@ -267,7 +269,7 @@ main {
 
 .btn-link:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--btn-ink);
 }
 
 .btn-subtle {
