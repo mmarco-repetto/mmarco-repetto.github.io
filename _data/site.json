@@ -1,0 +1,39 @@
+{
+  "title": "Marco Repetto",
+  "brand": "mmarco.blog",
+  "repo": "mmarco-repetto/mmarco-repetto.github.io",
+  "tagline": "Appunti di counseling, educazione e relazioni umane",
+  "description": "Riflessioni ed esperienze su counseling psicocorporeo e relazionale, scuola, adolescenza e dinamiche di gruppo. Di Marco Repetto, counselor ed educatore a Bolzano.",
+  "url": "https://mmarco.blog",
+  "language": "it",
+  "locale": "it_IT",
+  "author": {
+    "name": "Marco Repetto",
+    "role": "Educatore, coach e counselor a indirizzo corporeo-relazionale",
+    "location": "Bolzano",
+    "email": "mmarco.repetto@gmail.com",
+    "assocounseling": "A2155-2018",
+    "amaName": "Associazione A.M.A. Bolzano",
+    "amaUrl": "https://www.associazioneama.bz.it/marco-repetto/",
+    "amaEmail": "info@associazioneama.bz.it",
+    "amaAddress": "Piazza Gries 18 (Casa Altmann), 39100 Bolzano"
+  },
+  "socials": [
+    {
+      "label": "Sportello d'Ascolto A.M.A. Bolzano",
+      "url": "https://www.associazioneama.bz.it/marco-repetto/",
+      "handle": "associazioneama.bz.it/marco-repetto"
+    },
+    {
+      "label": "Assocounseling — Registro Nazionale",
+      "url": "https://www.assocounseling.it/",
+      "handle": "Certificato reg. n. A2155-2018"
+    }
+  ],
+  "nav": [
+    { "label": "Articoli", "url": "/#percorsi" },
+    { "label": "Chi sono", "url": "/chi-sono/" },
+    { "label": "Ora", "url": "/now/" },
+    { "label": "Contatti", "url": "/social/" }
+  ]
+}
