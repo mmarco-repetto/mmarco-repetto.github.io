@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "mmarco.blog",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2"
+  }
+}

@@ -1,0 +1,20 @@
+<div align="center">
+
+<img src="https://mmarco.blog/img/avatar-320.jpg" alt="Marco Repetto" width="200" align="center" style="border-radius: 50%">
+
+<br>
+<a href="https://mmarco.blog" align=center>
+  <strong>mmarco.blog</strong>
+</a>
+<br>
+<br>
+<em>Eleventy • Markdown • GitHub Pages</em>
+<br>
+<br>
+<a href="https://github.com/mmarco-repetto/mmarco-repetto.github.io/actions/workflows/cd.yml">
+  <img src="https://img.shields.io/github/actions/workflow/status/mmarco-repetto/mmarco-repetto.github.io/cd.yml?style=for-the-badge&logo=github&label=GitHub%20Pages" alt="GitHub Pages deploy status">
+</a>
+<a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmmarco.blog%2F">
+  <img src="https://img.shields.io/badge/lighthouse-100%20%7C%20100%20%7C%20100%20%7C%20100-00c853?style=for-the-badge&&colorB=44CC11&logo=lighthouse&logoColor=white" alt="Lighthouse 100/100/100/100">
+</a>
+</div>
