@@ -33,7 +33,7 @@
   "nav": [
     { "label": "Articoli", "url": "/#percorsi" },
     { "label": "Chi sono", "url": "/chi-sono/" },
-    { "label": "Ora", "url": "/now/" },
-    { "label": "Contatti", "url": "/social/" }
+    { "label": "Ora", "url": "/ora/" },
+    { "label": "Contatti", "url": "/contatti/" }
   ]
 }

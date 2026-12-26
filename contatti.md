@@ -1,6 +1,6 @@
 ---
 title: Contatti e collegamenti
-permalink: /social/
+permalink: /contatti/
 description: Come scrivermi, dove incontrarmi a Bolzano e come seguire i nuovi articoli di mmarco.blog.
 ---
 

@@ -1,12 +1,12 @@
 ---
 title: Cosa faccio ora
-permalink: /now/
+permalink: /ora/
 description: Su cosa sto lavorando e riflettendo in questo periodo a Bolzano.
 ---
 
 # Cosa sto facendo ora
 
-*(Questa è una pagina [/now](https://nownownow.com/about): racconta su cosa sono concentrato in questa fase della mia vita, al di là della biografia generale che trovi in [Chi sono](/chi-sono/).)*
+*(Questa pagina è ispirata al movimento [/now](https://nownownow.com/about): racconta su cosa sono concentrato in questa fase della mia vita, al di là della biografia generale che trovi in [Chi sono](/chi-sono/).)*
 
 Vivo a **{{ site.author.location }}** e in questo periodo le mie energie si muovono soprattutto attorno a tre cantieri:
 
