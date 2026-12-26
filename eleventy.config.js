@@ -47,6 +47,9 @@ export default function (eleventyConfig) {
   // Default layout for standalone markdown pages
   eleventyConfig.addGlobalData("layout", "page.njk");
 
+  // Shortcodes
+  eleventyConfig.addShortcode("year", () => new Date().getFullYear());
+
   // Filters
   eleventyConfig.addFilter("dateIt", (dateObj) => {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
