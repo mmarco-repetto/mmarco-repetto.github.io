@@ -4,8 +4,18 @@ permalink: /
 ---
 <section class="hero">
   <picture>
-    <source srcset="/img/avatar-320.webp" type="image/webp">
-    <img class="hero-portrait" src="/img/avatar-320.jpg" alt="{{ site.author.name }}" width="112" height="112">
+    <source
+      srcset="/img/avatar-hero-200.webp 200w, /img/avatar-hero-400.webp 400w"
+      sizes="(max-width: 680px) 128px, 200px"
+      type="image/webp">
+    <img
+      class="hero-portrait"
+      src="/img/avatar-hero-400.jpg"
+      alt="{{ site.author.name }}"
+      width="200"
+      height="250"
+      fetchpriority="high"
+      decoding="async">
   </picture>
   <div>
     <p class="hero-eyebrow">Counseling · Educazione · Relazioni</p>
