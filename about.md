@@ -1,6 +1,6 @@
 ---
 title: Chi sono
-permalink: /chi-sono/
+permalink: /about/
 description: Educatore, coach e counselor a indirizzo corporeo-relazionale a Bolzano.
 ---
 
