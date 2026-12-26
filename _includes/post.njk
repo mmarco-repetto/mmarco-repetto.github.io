@@ -1,0 +1,59 @@
+---
+layout: base.njk
+---
+<article class="narrow">
+  <header class="post-header">
+    <div class="post-meta-bar">
+      {% if category %}
+        <a class="post-cat-link" href="/#cat-{{ category | slugifyCategory }}">{{ category }}</a>
+      {% endif %}
+      {% if date %}
+        <time datetime="{{ date | dateYmd }}">{{ date | dateIt }}</time>
+      {% endif %}
+      <span aria-hidden="true">·</span>
+      <span>{{ content | readingTime }}</span>
+      {% if highlight %}
+        <span class="badge-highlight">In evidenza</span>
+      {% endif %}
+    </div>
+
+    <h1>{{ title }}</h1>
+    {% if description %}
+      <p class="post-lead">{{ description }}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  <aside class="author-callout" aria-label="Informazioni sull'autore">
+    <picture>
+      <source srcset="/img/avatar-160.webp" type="image/webp">
+      <img src="/img/avatar-160.jpg" alt="{{ site.author.name }}" width="56" height="56" loading="lazy">
+    </picture>
+    <p>
+      Scritto da <strong>{{ site.author.name }}</strong>, counselor a indirizzo corporeo-relazionale ed educatore a {{ site.author.location }}.
+      Ti risuona questa riflessione? Puoi <a href="mailto:{{ site.author.email }}">scrivermi una mail</a> o scoprire <a href="/chi-sono/">chi sono e dove ricevo</a>.
+    </p>
+  </aside>
+
+  {% set prevPost = collections.posts | getPreviousCollectionItem(page) %}
+  {% set nextPost = collections.posts | getNextCollectionItem(page) %}
+  {% if prevPost or nextPost %}
+    <nav class="post-nav" aria-label="Navigazione tra gli articoli">
+      {% if prevPost %}
+        <a class="post-nav-item prev" href="{{ prevPost.url }}">
+          <span class="post-nav-label">← Articolo precedente</span>
+          <span class="post-nav-title">{{ prevPost.data.title }}</span>
+        </a>
+      {% endif %}
+      {% if nextPost %}
+        <a class="post-nav-item next" href="{{ nextPost.url }}">
+          <span class="post-nav-label">Articolo successivo →</span>
+          <span class="post-nav-title">{{ nextPost.data.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</article>

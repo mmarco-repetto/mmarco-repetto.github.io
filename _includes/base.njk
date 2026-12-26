@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% set pageTitle = (title + " — " + site.title) if title and page.url != "/" else (site.title + " — " + site.tagline) %}
+    {% set pageDesc = description or site.description %}
+    {% set canonicalUrl = site.url + page.url %}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDesc }}">
+    <meta name="author" content="{{ site.author.name }}">
+    <link rel="canonical" href="{{ canonicalUrl }}">
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+    <!-- Feeds & LLM index -->
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }} — Feed RSS/Atom" href="{{ site.url }}/feed.xml">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:locale" content="{{ site.locale }}">
+    <meta property="og:site_name" content="{{ site.brand }}">
+    <meta property="og:type" content="{{ 'article' if tags and ('posts' in tags) else 'website' }}">
+    <meta property="og:title" content="{{ title or site.title }}">
+    <meta property="og:description" content="{{ pageDesc }}">
+    <meta property="og:url" content="{{ canonicalUrl }}">
+    <meta property="og:image" content="{{ site.url }}/img/avatar-320.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ title or site.title }}">
+    <meta name="twitter:description" content="{{ pageDesc }}">
+
+    <style>{% include "style.css" %}</style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/">
+          <picture>
+            <source srcset="/img/avatar-160.webp" type="image/webp">
+            <img class="brand-avatar" src="/img/avatar-160.jpg" alt="Ritratto di {{ site.author.name }}" width="40" height="40">
+          </picture>
+          <span class="brand-text">
+            <span class="brand-name">{{ site.title }}</span>
+            <span class="brand-domain">{{ site.brand }}</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigazione principale">
+          {% for item in site.nav %}
+            <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="shell">
+        {{ content | safe }}
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-bio">
+          <p><strong>{{ site.author.name }}</strong> — {{ site.author.role }} a {{ site.author.location }}.</p>
+          <p class="footer-legal">Professionista disciplinato ai sensi della L. 14/01/2013 n. 4 · Certificato Assocounseling reg. n. {{ site.author.assocounseling }}</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Link utili">
+          <a href="/chi-sono/">Chi sono</a>
+          <a href="/now/">Ora</a>
+          <a href="/social/">Contatti</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="mailto:{{ site.author.email }}">Email</a>
+          <a href="/feed.xml">RSS</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+layout: base.njk
+permalink: /
+---
+<section class="hero">
+  <picture>
+    <source srcset="/img/avatar-320.webp" type="image/webp">
+    <img class="hero-portrait" src="/img/avatar-320.jpg" alt="{{ site.author.name }}" width="112" height="112">
+  </picture>
+  <div>
+    <p class="hero-eyebrow">Counseling · Educazione · Relazioni</p>
+    <h1>Uno spazio di ascolto per rimettere al centro le relazioni umane.</h1>
+    <p class="hero-bio">
+      Ciao, sono <strong>{{ site.author.name }}</strong> — educatore, coach e counselor a indirizzo psicocorporeo e relazionale a {{ site.author.location }}.
+      Qui raccolgo appunti ed esperienze maturate in oltre quarant'anni di lavoro accanto a ragazzi, genitori, scuole e gruppi.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-link" href="/chi-sono/">Chi sono e come lavoro →</a>
+      <a class="btn-subtle" href="#percorsi">Esplora gli articoli ({{ collections.posts.length }})</a>
+    </div>
+  </div>
+</section>
+
+{% if collections.highlights.length %}
+<section class="highlights-section" aria-labelledby="heading-evidenza">
+  <div class="section-head">
+    <p class="section-kicker">Da dove iniziare</p>
+    <h2 class="section-title" id="heading-evidenza">Articoli in evidenza</h2>
+    <p class="section-sub">Una porta d'ingresso tra i principali filoni di ricerca del blog.</p>
+  </div>
+
+  <div class="highlight-grid">
+    {% for post in collections.highlights %}
+      <article class="highlight-card">
+        <div>
+          <div class="highlight-meta">
+            <span class="highlight-cat">{{ post.data.category }}</span>
+            <span>{{ post.templateContent | readingTime }}</span>
+          </div>
+          <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+          <p class="highlight-desc">{{ post.data.description }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section id="percorsi" aria-labelledby="heading-percorsi">
+  <div class="section-head" id="articoli">
+    <p class="section-kicker">Archivio tematico</p>
+    <h2 class="section-title" id="heading-percorsi">Tutti gli articoli per percorso</h2>
+    <p class="section-sub">Riflessioni ed esperienze raccolte per ambito: scuola, adolescenza, counseling e dinamiche di gruppo.</p>
+  </div>
+
+  <nav class="topic-chips" aria-label="Filtra per percorso tematico">
+    {% for cat in collections.categories %}
+      <a class="topic-chip" href="#cat-{{ cat.slug }}">{{ cat.name }} ({{ cat.posts.length }})</a>
+    {% endfor %}
+  </nav>
+
+  {% for cat in collections.categories %}
+    <div class="category-block" id="cat-{{ cat.slug }}">
+      <div class="category-header">
+        <h3>{{ cat.name }}</h3>
+        <span class="category-count">{{ cat.posts.length }} {{ "articolo" if cat.posts.length == 1 else "articoli" }}</span>
+      </div>
+
+      <ul class="post-list">
+        {% for post in cat.posts %}
+          <li class="post-row">
+            <div class="post-row-top">
+              <h4 class="post-row-title">
+                <a href="{{ post.url }}">{{ post.data.title }}</a>
+                {% if post.data.highlight %}
+                  <span class="badge-highlight">In evidenza</span>
+                {% endif %}
+              </h4>
+              <span class="post-row-meta">
+                <time datetime="{{ post.date | dateYmd }}">{{ post.date | dateIt }}</time> · {{ post.templateContent | readingTime }}
+              </span>
+            </div>
+            <p class="post-row-desc">{{ post.data.description }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</section>
