@@ -55,7 +55,7 @@ permalink: /
 
   <nav class="topic-chips" aria-label="Filtra per percorso tematico">
     {% for cat in collections.categories %}
-      <a class="topic-chip" href="#cat-{{ cat.slug }}">{{ cat.name }} ({{ cat.posts.length }})</a>
+      <a class="topic-chip" href="#cat-{{ cat.slug }}">{{ cat.shortName }} ({{ cat.posts.length }})</a>
     {% endfor %}
   </nav>
 

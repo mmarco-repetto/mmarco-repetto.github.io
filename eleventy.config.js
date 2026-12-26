@@ -126,6 +126,7 @@ export default function (eleventyConfig) {
       if (!map.has(cat)) {
         map.set(cat, {
           name: cat,
+          shortName: cat.replace(/\s*\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim(),
           slug: slugify(cat),
           posts: []
         });
